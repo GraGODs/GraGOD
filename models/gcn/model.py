@@ -54,7 +54,7 @@ class GCN(torch.nn.Module):
         batch_size = X.size(0)
         num_nodes = X.size(2)
         # Reshape to [batch_size * num_nodes, window_size]
-        h = X.reshape(-1, self.window_size)
+        h = X.transpose(1, 2).reshape(-1, self.window_size)
 
         for conv in self.conv_layers:
             # Create batch-wise edge indices by adding appropriate offsets
