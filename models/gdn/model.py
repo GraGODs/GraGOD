@@ -268,7 +268,7 @@ class GDN_PLModule(PLBaseModule):
         x, y, edge_index = [
             item.float().to(self.device)
             for item in [
-                x.reshape(-1, x.size(2), x.size(1)),
+                x.transpose(1, 2).contiguous(),
                 y.squeeze(1),
                 edge_index,
             ]
@@ -301,7 +301,7 @@ class GDN_PLModule(PLBaseModule):
             predictions: Predictions for the input batch
         """
         x = batch[0] if isinstance(batch, (list, tuple)) else batch
-        predictions = self(x.reshape(-1, x.size(2), x.size(1)))
+        predictions = self(x.transpose(1, 2).contiguous())
         return predictions
 
     def post_process_predictions(self, predictions):
